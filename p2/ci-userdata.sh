@@ -36,6 +36,7 @@ runcmd:
   - mkdir -p /home/${USER:?}/.kube
   - cp /etc/rancher/k3s/k3s.yaml /home/${USER:?}/.kube/config
   - chown -R ${USER:?}:${USER:?} /home/${USER:?}/.kube
+  - su - ${USER:?} -c 'echo "export KUBECONFIG=~/.kube/config" >> ~/.bashrc'
 # install helm
   - curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
   - chmod 700 get_helm.sh
